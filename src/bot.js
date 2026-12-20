@@ -53,7 +53,8 @@ if (!msg?.message || msg.key.fromMe) return;
       msg.message.extendedTextMessage?.text ||
       '';
     if (!text) return;
-    const reply = await handleCommand({ sock, msg, text });
+   if (await global.botCommands?.handleCommands?.(sock, msg, { text })) return;
+ const reply = await handleCommand({ sock, msg, text });
     if (reply) {
       await sock.sendMessage(msg.key.remoteJid, { text: reply });
     }
