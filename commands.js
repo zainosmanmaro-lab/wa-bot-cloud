@@ -358,4 +358,5 @@ export async function handleCommands(sock, msg, { isOwner = false, isAdmin = fal
     );
   }
 }
-module.exports = { handleCommand };
+export { handleCommand };
+
