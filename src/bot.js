@@ -8,6 +8,7 @@ const {
 } = require('@whiskeysockets/baileys');
 const config = require('./config');
 const { handleCommand } = require('./commands');
+require('./commands');
 
 let sock = null;
 let latestCode = null;
